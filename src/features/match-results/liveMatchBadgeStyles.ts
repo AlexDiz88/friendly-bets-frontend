@@ -115,7 +115,16 @@ export const liveMatchHalftimeBadgeSx: SxProps<Theme> = (theme) => ({
 export const matchResultStatusChipSx: SxProps<Theme> = {
 	height: 18,
 	fontSize: '0.65rem',
-	'& .MuiChip-label': { px: 0.5, py: 0, fontSize: '0.65rem' },
+	maxWidth: '100%',
+	minWidth: 0,
+	'& .MuiChip-label': {
+		px: 0.5,
+		py: 0,
+		fontSize: '0.65rem',
+		overflow: 'hidden',
+		textOverflow: 'ellipsis',
+		whiteSpace: 'nowrap',
+	},
 };
 
 /** LIVE FINISHED → FULL_MATCH ещё не финализировал: light-orange чип + медленное мигание. */
@@ -137,10 +146,14 @@ export const matchSettlingChipSx: SxProps<Theme> = (theme) => {
 			bgcolor: bg,
 			borderColor: border,
 		},
+		maxWidth: '100%',
+		minWidth: 0,
 		'& .MuiChip-label': {
 			px: 0.55,
 			py: 0,
 			fontSize: '0.58rem',
+			overflow: 'hidden',
+			textOverflow: 'ellipsis',
 			whiteSpace: 'nowrap',
 		},
 		'@keyframes matchSettlingChipPulse': {

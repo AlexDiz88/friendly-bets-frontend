@@ -239,12 +239,13 @@ export default function ExternalMatchResultCard({
 		>
 			<Box
 				sx={{
-					position: 'relative',
-					display: 'flex',
-					justifyContent: 'space-between',
+					display: 'grid',
+					gridTemplateColumns: showMatchResultOdds
+						? 'minmax(0, 1fr) auto minmax(0, 1fr)'
+						: 'minmax(0, 1fr) auto',
 					alignItems: 'center',
+					columnGap: 0.4,
 					mb: 0.25,
-					gap: 0.5,
 					minHeight: '1.15rem',
 				}}
 			>
@@ -256,8 +257,6 @@ export default function ExternalMatchResultCard({
 						lineHeight: 1.2,
 						minHeight: '0.82rem',
 						minWidth: 0,
-						flex: 1,
-						pr: showMatchResultOdds ? '5.5rem' : 0,
 						overflow: 'hidden',
 						textOverflow: 'ellipsis',
 						whiteSpace: 'nowrap',
@@ -266,17 +265,7 @@ export default function ExternalMatchResultCard({
 					{matchDateLabel ?? ''}
 				</Typography>
 				{showMatchResultOdds && matchResultOdds ? (
-					<Box
-						sx={{
-							position: 'absolute',
-							left: '50%',
-							top: '50%',
-							transform: 'translate(-50%, -50%)',
-							pointerEvents: 'none',
-						}}
-					>
-						<MatchResultOddsChips odds={matchResultOdds} />
-					</Box>
+					<MatchResultOddsChips odds={matchResultOdds} />
 				) : null}
 				<Box
 					sx={{
@@ -284,9 +273,8 @@ export default function ExternalMatchResultCard({
 						alignItems: 'center',
 						justifyContent: 'flex-end',
 						gap: 0.25,
-						flex: 1,
-						pl: showMatchResultOdds ? '5.5rem' : 0,
 						minWidth: 0,
+						'& > *:not(.MuiChip-root)': { flexShrink: 0 },
 					}}
 				>
 					{headerActions}
@@ -313,6 +301,7 @@ export default function ExternalMatchResultCard({
 							sx={
 								[
 									awaitingFinalization ? matchSettlingChipSx : matchResultStatusChipSx,
+									{ flexShrink: 1, minWidth: 0, maxWidth: '100%' },
 									onStatusClick
 										? {
 												cursor: 'pointer',
