@@ -1,5 +1,6 @@
 import { AddCircle, DoDisturbOn, RemoveCircle } from '@mui/icons-material';
 import { Avatar, Box, IconButton, Typography } from '@mui/material';
+import type { SxProps, Theme } from '@mui/material';
 import CustomSwitch from '../../../components/custom/controls/CustomSwitch';
 import { t } from 'i18next';
 import { useEffect, useState } from 'react';
@@ -8,6 +9,7 @@ import CustomCancelButton from '../../../components/custom/btn/CustomCancelButto
 import CustomLeagueButton from '../../../components/custom/btn/CustomLeagueButton';
 import CustomSuccessButton from '../../../components/custom/btn/CustomSuccessButton';
 import CustomErrorMessage from '../../../components/custom/CustomErrorMessage';
+import { leagueLogoAvatarSx } from '../../../components/custom/avatar/LeagueAvatar';
 import { pathToLogoImage } from '../../../components/utils/imgBase64Converter';
 import matchDayTitleViewTransform from '../../../components/utils/matchDayTitleViewTransform';
 import {
@@ -294,7 +296,9 @@ const MatchdayLeaguePicker = ({
 								<Box sx={{ display: 'flex', alignItems: 'center' }}>
 									<Avatar
 										variant="square"
-										sx={{ width: 27, height: 27 }}
+										sx={
+											[{ width: 27, height: 27 }, leagueLogoAvatarSx] as SxProps<Theme>
+										}
 										alt="league_logo"
 										src={pathToLogoImage(lmn.leagueCode)}
 									/>
