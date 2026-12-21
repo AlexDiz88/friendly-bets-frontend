@@ -23,18 +23,16 @@ const CustomLeagueButton = ({
 				width: '5.2rem',
 			}}
 		>
-			<Button sx={{ py: 1.5, px: 0.4, minWidth: 0, width: '100%' }} onClick={onClick}>
+			<Button sx={{ py: 1.5 }} onClick={onClick}>
 				<LeagueAvatar
 					leagueCode={league?.leagueCode}
 					sx={{
-						mx: 0,
-						mr: 0,
+						mx: 1,
 						fontSize: '1rem',
 						fontWeight: 600,
 						fontFamily: "'Exo 2'",
 						color: 'text.primary',
 					}}
-					avasx={{ mr: 0.4 }}
 				/>
 			</Button>
 		</Box>

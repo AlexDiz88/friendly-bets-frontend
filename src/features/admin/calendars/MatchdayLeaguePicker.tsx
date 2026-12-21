@@ -292,7 +292,7 @@ const MatchdayLeaguePicker = ({
 								borderRadius: 2,
 							}}
 						>
-							<Box sx={{ display: 'flex', alignItems: 'center', flexDirection: 'column' }}>
+							<Box sx={{ display: 'flex', alignItems: 'flex-start', flexDirection: 'column' }}>
 								<Box sx={{ display: 'flex', alignItems: 'center' }}>
 									<Avatar
 										variant="square"
